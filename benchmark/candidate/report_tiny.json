@@ -1,0 +1,46 @@
+{
+  "model": "tiny",
+  "hardware": {
+    "gpu": "NVIDIA A100",
+    "vram_gb": 40
+  },
+  "audio_duration_sec": 300.0,
+  "metrics": {
+    "latency_inference_only_mean": 12.9234,
+    "latency_inference_only_stddev": 0.4123,
+    "latency_with_model_load_mean": 15.7654,
+    "model_load_time": 2.8420,
+    "gpu_memory_peak_mb": 234,
+    "throughput": 23.21
+  },
+  "correctness": {
+    "transcription_text": "the quick brown fox jumps over the lazy dog this is a test sentence for word error rate calculation"
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "latency": 12.8123,
+      "memory_mb": 233
+    },
+    {
+      "iteration": 2,
+      "latency": 13.0456,
+      "memory_mb": 235
+    },
+    {
+      "iteration": 3,
+      "latency": 12.9234,
+      "memory_mb": 234
+    },
+    {
+      "iteration": 4,
+      "latency": 12.8987,
+      "memory_mb": 233
+    },
+    {
+      "iteration": 5,
+      "latency": 12.9101,
+      "memory_mb": 234
+    }
+  ]
+}
