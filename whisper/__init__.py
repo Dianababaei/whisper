@@ -13,6 +13,20 @@ from .decoding import DecodingOptions, DecodingResult, decode, detect_language
 from .model import ModelDimensions, Whisper
 from .transcribe import transcribe
 from .version import __version__
+from .cpu_config import configure_cpu_threads, get_current_thread_config
+
+# Auto-configure CPU threads on module import for optimal performance
+# Only configure if threads haven't been explicitly set by the user
+# Users can override by calling configure_cpu_threads() again with desired value
+try:
+    # Check if PyTorch threads are at default (usually a large value like number of cores)
+    # We only auto-configure if OMP_NUM_THREADS is not already set, indicating
+    # the user hasn't manually configured threading
+    if 'OMP_NUM_THREADS' not in os.environ:
+        configure_cpu_threads()
+except Exception as e:
+    # Don't fail module import if CPU configuration has issues
+    warnings.warn(f"Failed to auto-configure CPU threads: {e}")
 
 _MODELS = {
     "tiny.en": "https://openaipublic.azureedge.net/main/whisper/models/d3dd57d32accea0b295c96e26691aa14d8822fac7d9d27d5dc00b4ca2826dd03/tiny.en.pt",

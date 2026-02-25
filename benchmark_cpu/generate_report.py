@@ -172,6 +172,15 @@ def generate_report(
         os.environ['CUDA_VISIBLE_DEVICES'] = ''
         print("CPU mode forced (CUDA_VISIBLE_DEVICES='')")
         
+        # Configure CPU threads for optimal performance
+        # Explicitly set to 4 threads (the number of physical cores available)
+        print("Configuring CPU threads for optimal performance...")
+        try:
+            from whisper.cpu_config import configure_cpu_threads
+            configure_cpu_threads(4)
+        except Exception as e:
+            print(f"Warning: Failed to configure CPU threads: {e}")
+        
         # Prepare audio if not already done
         print("Preparing 5-minute audio sample...")
         if not prepare_audio():
