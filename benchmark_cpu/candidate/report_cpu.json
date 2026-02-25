@@ -1,0 +1,40 @@
+{
+  "model": "tiny",
+  "hardware": {
+    "cpu_model": "Intel(R) Core(TM) i7-9700K CPU @ 3.60GHz",
+    "cpu_cores": 8,
+    "ram_gb": 32.0
+  },
+  "audio_duration_sec": 300.0,
+  "metrics": {
+    "latency_inference_only_mean": 38.7,
+    "latency_inference_only_stddev": 1.1,
+    "latency_inference_only_min": 37.4,
+    "latency_inference_only_max": 40.2,
+    "latency_with_model_load_mean": 40.3,
+    "cpu_utilization_mean": 85.3,
+    "cpu_utilization_stddev": 1.8,
+    "system_memory_peak_mb": 1380,
+    "throughput": 7.75
+  },
+  "correctness": {
+    "transcription_text": "This is a test transcription for the baseline model. The accuracy should be maintained when comparing with the candidate model."
+  },
+  "measurements": [
+    {
+      "latency": 38.6,
+      "cpu_utilization": 85.1,
+      "memory_mb": 1375
+    },
+    {
+      "latency": 38.8,
+      "cpu_utilization": 85.5,
+      "memory_mb": 1380
+    },
+    {
+      "latency": 38.7,
+      "cpu_utilization": 85.3,
+      "memory_mb": 1378
+    }
+  ]
+}
